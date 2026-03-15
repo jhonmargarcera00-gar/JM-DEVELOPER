@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhon Mar Garcera | Jhon Mar Garcera</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0e14;
+            --text-color: #e0e0e0;
+            --accent-color: #007bff;
+            --card-bg: rgba(22, 27, 34, 0.7); 
+            --nav-bg: rgba(13, 17, 23, 0.9);
+            --border-color: #30363d;
+            --particle-line: rgba(255, 255, 255, 0.1);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f0f2f5;
+            --text-color: #1a1a1a;
+            --accent-color: #0056b3;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --border-color: #d0d7de;
+            --particle-line: rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: 0.3s; line-height: 1.6; overflow-x: hidden; }
+        
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: var(--bg-color);
+        }
+
+        .mono { font-family: 'Courier New', Courier, monospace; color: var(--accent-color); font-weight: bold; }
+
+        nav {
+            position: fixed; top: 0; width: 100%; min-height: 70px; display: flex;
+            align-items: center; justify-content: space-between; padding: 10px 5%;
+            background: var(--nav-bg); border-bottom: 1px solid var(--border-color); z-index: 1000; backdrop-filter: blur(15px);
+        }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 500; font-size: 0.85rem; padding: 5px 10px; border-radius: 4px; transition: 0.3s; border: 1px solid transparent; }
+        .nav-links a:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        header { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 100px 20px 20px 20px; background: transparent; }
+        
+        /* NEW PROFILE CARD STYLES */
+        .profile-card-top {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 25px;
+            position: relative;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--accent-color), transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .profile-card-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+        }
+
+        .hero-tag{
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+
+
+        .status-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            background: #28a745;
+            border: 3px solid var(--bg-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #28a745;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 { font-size: clamp(2rem, 8vw, 3.5rem); margin-bottom: 20px; max-width: 900px; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
+        .btn { padding: 12px 24px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: 0.3s; border: 1px solid var(--accent-color); font-size: 0.9rem; }
+        .btn-primary { background: var(--accent-color); color: white; }
+        .btn-outline { color: var(--text-color); background: rgba(0,0,0,0.1); }
+
+        section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; position: relative; background: transparent; }
+        .section-title { font-size: 1.8rem; margin-bottom: 30px; border-left: 5px solid var(--accent-color); padding-left: 15px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 8px; transition: 0.3s; backdrop-filter: blur(8px); }
+        .card:hover { border-color: var(--accent-color); transform: translateY(-5px); }
+
+        .ai-toggle { 
+            position: fixed; bottom: 20px; right: 20px; background: var(--accent-color); 
+            color: white; width: 55px; height: 55px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            cursor: pointer; z-index: 1001; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+        }
+
+        .ai-chat { 
+            position: fixed; bottom: 85px; right: 20px; width: 320px; 
+            background: var(--card-bg); border: 1px solid var(--border-color); 
+            border-radius: 12px; z-index: 1000; display: none; overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); flex-direction: column;
+            backdrop-filter: blur(15px);
+        }
+        .ai-header { background: var(--accent-color); color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        #aiMessages { height: 300px; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .ai-input-area { padding: 10px; border-top: 1px solid var(--border-color); display: flex; gap: 8px; background: var(--nav-bg); }
+        .ai-input-area input { flex: 1; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-color); padding: 8px 12px; border-radius: 20px; outline: none; }
+        
+        footer { border-top: 1px solid var(--border-color); padding: 50px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 50px; background: var(--nav-bg); }
+        .footer-col h4 { margin-bottom: 15px; color: var(--accent-color); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 8px; font-size: 0.85rem; }
+        .footer-col a { color: inherit; text-decoration: none; transition: 0.3s; }
+        .footer-col a:hover { color: var(--accent-color); }
+        .footer-col i { width: 20px; color: var(--accent-color); }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 15px; height: auto; }
+            .nav-links { margin-top: 10px; }
+            .ai-chat { width: 90%; right: 5%; left: 5%; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+<canvas id="particle-canvas"></canvas>
+
+<nav>
+
+        <div class="mono hero-tag"> Jhon Mar Garcera </div>
+              <audio controls>
+  <source src="music.mp4" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button onclick="toggleTheme()" style="background:none; border:none; color:var(--text-color); cursor:pointer;"><i class="fas fa-adjust"></i></button>
+    </div>
+</nav>
+
+<header id="home">
+    <div class="profile-card-top">
+        <img src="profile.jpg" alt="Jhon Mar Garcera">
+        <div class="status-badge"></div>
+    </div>
+    
+    <div class="mono hero-tag"> Jhon Mar Garcera </div>
+    <h1>Bridging Human Intent <br>with <i>Machine Execution</i></h1>
+    <p id="liveText">Student at CCDI Sorsogon | Soon to be | Prompt Engineer | Full-Stack Developer</p>
+    <div class="btn-group">
+        <a href="#about" class="btn btn-primary">View site</a>
+        <a href="#contact" class="btn btn-outline">Let's talk</a>
+    </div>
+</header>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+        <p>I am <b>Jhon Mar Garcera</b>, a developer from Matnog, Sorsogon. Currently studying at <b>CCDI Sorsogon City</b>, I bridge the gap between human intent and machine execution through clean code and advanced prompt engineering.</p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="grid">
+        <div class="card">
+            <h4 class="mono"><i class="fas fa-code"></i> Languages</h4>
+            <p>C#, C++, Python, JavaScript</p>
+        </div>
+        <div class="card">
+            <h4 class="mono"><i class="fas fa-mobile-alt"></i> Mobile</h4>
+            <p>Android Studio, Java, XML</p>
+        </div>
+        <div class="card">
+            <h4 class="mono"><i class="fas fa-brain"></i> AI Logic</h4>
+            <p>Advanced Prompt Engineering & LLM Optimization</p>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="footer-col">
+        <h4>Social Ecosystem</h4>
+        <ul>
+            <li><a href="https://github.com/jhonmargarcera00-gar" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+            <li><a href="https://www.facebook.com/jmgarcera25bkm" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+            <li><a href="https://www.tiktok.com/@garcerajhonmar?_r=1&_t=ZS-94gM8rPPF2q" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a></li>
+            <li><a href="https://www.instagram.com/j.h.n.m.r_gard?igsh=MWNlOTk1MDZjZThibw==" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+            <li><a href="https://www.youtube.com/@JHONMAR-z4s" target="_blank"><i class="fab fa-youtube"></i> YouTube</a></li>
+        </ul>
+    </div>
+    <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <ul>
+            <li><i class="fas fa-envelope"></i> jhonmargarcera00@gmail.com</li>
+                   <li onclick="openMap()" style="cursor:pointer;">
+<i class="fas fa-map-marker-alt"></i> Matnog, Sorsogon
+</li>
+
+<div id="mapPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:2000;">
+
+<div style="width:90%; max-width:800px; background:white; padding:10px; border-radius:8px;">
+
+<button onclick="closeMap()" style="float:right;">Close</button>
+
+<iframe
+width="100%"
+height="400"
+style="border:0"
+loading="lazy"
+allowfullscreen
+src="https://maps.google.com/maps?q=Tabunan%20Matnog%20Sorsogon&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</div>
+                     
+
+            <li onclick="openSchoolMap()" style="cursor:pointer;">
+<i class="fas fa-university"></i> CCDI Sorsogon City
+</li>
+    <div id="schoolMap" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+z-index:2000;
+">
+
+<div style="
+width:90%;
+max-width:800px;
+background:white;
+padding:10px;
+border-radius:8px;
+">
+
+<button onclick="closeSchoolMap()" style="float:right;">Close</button>
+
+<iframe
+width="100%"
+height="400"
+style="border:0"
+loading="lazy"
+allowfullscreen
+src="https://maps.google.com/maps?q=CCDI%20Sorsogon%20City&t=&z=15&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</div>
+     
+        </ul>
+    </div>
+</footer>
+
+<div class="ai-toggle" onclick="toggleAI()" id="botBtn"><i class="fas fa-robot"></i></div>
+<div class="ai-chat" id="aiChat">
+    <div class="ai-header">
+        <span><i class="fas fa-terminal"></i> JMG_BOT</span>
+        <i class="fas fa-times" onclick="toggleAI()" style="cursor:pointer;"></i>
+    </div>
+    <div id="aiMessages"></div>
+    <div class="ai-input-area">
+        <input type="text" id="aiInput" placeholder="Ask me something..." onkeypress="handleKeyPress(event)">
+        <button onclick="handleChat()" style="background:none; border:none; color:var(--accent-color); cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    function toggleTheme() {
+        const body = document.body;
+        const current = body.getAttribute('data-theme');
+        body.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    }
+
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particlesArray;
+    let mouse = { x: null, y: null, radius: 100 };
+
+    window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+    window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; init(); });
+
+    class Particle {
+        constructor(x, y, dirX, dirY, size, color) {
+            this.x = x; this.y = y; this.dirX = dirX; this.dirY = dirY;
+            this.size = size; this.color = color;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+        update() {
+            if (this.x > canvas.width || this.x < 0) this.dirX = -this.dirX;
+            if (this.y > canvas.height || this.y < 0) this.dirY = -this.dirY;
+            
+            let dx = mouse.x - this.x;
+            let dy = mouse.y - this.y;
+            let distance = Math.sqrt(dx*dx + dy*dy);
+            if (distance < mouse.radius) {
+                if (mouse.x < this.x && this.x < canvas.width - this.size * 10) this.x += 2;
+                if (mouse.x > this.x && this.x > this.size * 10) this.x -= 2;
+                if (mouse.y < this.y && this.y < canvas.height - this.size * 10) this.y += 2;
+                if (mouse.y > this.y && this.y > this.size * 10) this.y -= 2;
+            }
+            this.x += this.dirX;
+            this.y += this.dirY;
+            this.draw();
+        }
+    }
+
+    function init() {
+        particlesArray = [];
+        let numParticles = (canvas.height * canvas.width) / 9000;
+        const colors = ['#ff4d4d', '#ffcc00', '#007bff'];
+        for (let i = 0; i < numParticles; i++) {
+            let size = Math.random() * 3 + 1;
+            let x = Math.random() * innerWidth;
+            let y = Math.random() * innerHeight;
+            let dirX = (Math.random() * 1) - 0.5;
+            let dirY = (Math.random() * 1) - 0.5;
+            let color = colors[Math.floor(Math.random() * colors.length)];
+            particlesArray.push(new Particle(x, y, dirX, dirY, size, color));
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        for (let i = 0; i < particlesArray.length; i++) {
+            particlesArray[i].update();
+        }
+        connect();
+        requestAnimationFrame(animate);
+    }
+
+    function connect() {
+        let lineCol = getComputedStyle(document.documentElement).getPropertyValue('--particle-line');
+        for (let a = 0; a < particlesArray.length; a++) {
+            for (let b = a; b < particlesArray.length; b++) {
+                let dx = particlesArray[a].x - particlesArray[b].x;
+                let dy = particlesArray[a].y - particlesArray[b].y;
+                let dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < 150) {
+                    let opacityValue = 1 - (dist / 150);
+                    ctx.strokeStyle = lineCol.replace('0.1', opacityValue * 0.2);
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                    ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    init();
+    animate();
+
+    const chatContainer = document.getElementById('aiMessages');
+    const chatWindow = document.getElementById('aiChat');
+    
+    function toggleAI() {
+        const isHidden = chatWindow.style.display === 'none' || chatWindow.style.display === '';
+        chatWindow.style.display = isHidden ? 'flex' : 'none';
+        if(isHidden && chatContainer.innerHTML === "") {
+            addMessage("Greetings! I am Jhon's digital assistant. Want to know about his projects or coding skills?", 'bot');
+        }
+    }
+
+    function handleKeyPress(e) { if (e.key === 'Enter') handleChat(); }
+
+    function handleChat() {
+        const input = document.getElementById('aiInput');
+        const userText = input.value.trim();
+        if (!userText) return;
+        addMessage(userText, 'user');
+        input.value = "";
+        setTimeout(() => {
+            const query = userText.toLowerCase();
+            let response = "I'm still learning! Try asking about Jhon's 'skills', 'education', or 'contact'.";
+            if (query.includes("skill")) response = "Jhon is proficient in C#, C++, Python, and Web Dev. He's also a pro with Android Studio!";
+            else if (query.includes("school") || query.includes("ccdi")) response = "He is currently a student at CCDI (Computer Communication Development Institute) in Sorsogon City.";
+            else if (query.includes("contact")) response = "You can reach him via email at jhonmargarcera00@gmail.com or follow him on GitHub and TikTok!";
+            addMessage(response, 'bot');
+        }, 600);
+    }
+
+    const texts = [
+"Student at CCDI Sorsogon",
+"Soon to be Prompt Engineer",
+"Full-Stack Developer",
+"AI Enthusiast"
+];
+
+let count = 0;
+let index = 0;
+let currentText = "";
+let letter = "";
+
+(function type(){
+
+if(count === texts.length){
+count = 0;
+}
+
+currentText = texts[count];
+letter = currentText.slice(0, ++index);
+
+document.getElementById("liveText").textContent = letter;
+
+if(letter.length === currentText.length){
+count++;
+index = 0;
+setTimeout(type, 1500);
+}else{
+setTimeout(type, 60);
+}
+
+})();
+
+        function openMap(){
+document.getElementById("mapPopup").style.display="flex";
+}
+
+function closeMap(){
+document.getElementById("mapPopup").style.display="none";
+}
+
+
+        function openSchoolMap(){
+document.getElementById("schoolMap").style.display="flex";
+}
+
+function closeSchoolMap(){
+document.getElementById("schoolMap").style.display="none";
+}
+
+
+
+
+    function addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.style.padding = "10px 14px";
+        msgDiv.style.borderRadius = "12px";
+        msgDiv.style.fontSize = "0.85rem";
+        msgDiv.style.maxWidth = "85%";
+        msgDiv.style.marginBottom = "5px";
+        if (sender === 'user') {
+            msgDiv.style.alignSelf = "flex-end";
+            msgDiv.style.background = "var(--border-color)";
+            msgDiv.style.color = "var(--text-color)";
+            msgDiv.innerText = text;
+        } else {
+            msgDiv.style.alignSelf = "flex-start";
+            msgDiv.style.background = "var(--accent-color)";
+            msgDiv.style.color = "white";
+            msgDiv.innerHTML = `<b>Bot:</b> ${text}`;
+        }
+        chatContainer.appendChild(msgDiv);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+</script>
+</body>
+</html>
