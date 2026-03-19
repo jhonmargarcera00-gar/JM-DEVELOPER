@@ -79,6 +79,36 @@
     margin-bottom: 10px;
 }
 
+/* I-update ito para lumiit ang text sa loob ng boxes */
+
+.card h4.mono {
+    font-size: 0.95rem !important; /* Pinilit nating paliitin */
+    line-height: 1.2;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Hanggang 2 lines lang ang title */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card p {
+    font-size: 0.8rem !important; /* Mas maliit na description */
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.card .btn-outline {
+    font-size: 0.75rem !important; /* Pati font ng button pinaliit */
+    padding: 6px 12px !important;
+}
+
+/* Optional: Paliitin ang padding ng card para mas malaki ang space ng text */
+.card {
+    padding: 15px !important; 
+}
+
 
 
         .status-badge {
@@ -122,6 +152,40 @@
             70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
         }
+
+              #bg-video{
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  z-index: -1;
+}
+
+.album-toggle{
+position:fixed;
+bottom:90px; 
+right:20px;
+width:55px;
+height:55px;
+background:var(--accent-color);
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+z-index:1001;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+font-size:20px;
+transition:0.3s;
+}
+
+.album-toggle:hover{
+transform:scale(1.1);
+}
+
+
 
         .ai-chat { 
             position: fixed; bottom: 85px; right: 20px; width: 320px; 
@@ -193,16 +257,139 @@
     </div>
 </section>
 
+<section id="album">
+<h2 class="section-title">Accomplishments</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="pic1.jpg" style="width:100%; border-radius:6px;">
+</div>
+
+<div class="card">
+<img src="pic2.jpg" style="width:100%; border-radius:6px;">
+</div>
+
+<div class="card">
+<img src="pic3.jpg" style="width:100%; border-radius:6px;">
+</div>
+
+<div class="card">
+<img src="pic4.jpg" style="width:100%; border-radius:6px;">
+</div>
+
+<div class="card">
+<img src="pic5.jpg" style="width:100%; border-radius:6px;">
+</div>
+
+<div class="card">
+<img src="pic6.jpg" style="width:100%; border-radius:6px;">
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+
+<div class="grid">
+
+<div class="card">
+<h4 class="mono">OOP BSCS 2A</h4>
+<p>Object Oriented Programming activities and exercises.</p>
+<a href="https://github.com/jhonmargarcera00-gar/OOP-BSCS-2A" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">Garcera Font Color</h4>
+<p>Simple web project demonstrating font color manipulation.</p>
+<a href="https://github.com/jhonmargarcera00-gar/Garcera_FontColor" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">My Portfolio</h4>
+<p>Personal portfolio project repository.</p>
+<a href="https://github.com/jhonmargarcera00-gar/My-Portfolio" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">Website</h4>
+<p>Website development project.</p>
+<a href="https://github.com/jhonmargarcera00-gar/Website" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">GitHub Pages Portfolio</h4>
+<p>Deployed website using GitHub Pages.</p>
+<a href="https://github.com/jhonmargarcera00-gar/Jhonmargarcera-00gar.github.io" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">BSCS2A Hotties</h4>
+<p>Class related collaborative project.</p>
+<a href="https://jhonmargarcera00-gar.github.io/BSCS2A-HOTTIES/" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">CITEA Coolers</h4>
+<p>Group development project repository.</p>
+<a href="https://github.com/jhonmargarcera00-gar/CITEA-COOLERS" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">Finance</h4>
+<p>Finance related programming exercises.</p>
+<a href="https://github.com/jhonmargarcera00-gar/Finance" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">Prelim OOP Exam</h4>
+<p>Object Oriented Programming prelim exam project.</p>
+<a href="https://github.com/jhonmargarcera00-gar/Prelim_OOP_Exam" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">Garcera Calculator</h4>
+<p>Calculator program developed for programming practice.</p>
+<a href="https://github.com/jhonmargarcera00-gar/Garcera__Calculator" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">Prelim Garcera 555</h4>
+<p>Programming prelim activity project.</p>
+<a href="https://github.com/jhonmargarcera00-gar/Prelim_Garcera_555" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+<div class="card">
+<h4 class="mono">My website</h4>
+<p>Personal website project.</p>
+<a href="https://jhonmargarcera00-gar.github.io/Website/" target="_blank" class="btn btn-outline">View Project</a>
+</div>
+
+
+</div>
+</section>
+
+
 <section id="skills">
     <h2 class="section-title">Technical Skills</h2>
     <div class="grid">
         <div class="card">
             <h4 class="mono"><i class="fas fa-code"></i> Languages</h4>
-            <p>C#, C++, Python, JavaScript</p>
+            <p>C#, C++, Python, Html, Css, JavaScript</p>
         </div>
         <div class="card">
-            <h4 class="mono"><i class="fas fa-mobile-alt"></i> Mobile</h4>
-            <p>Android Studio, Java, XML</p>
+            <h4 class="mono"><i class="fas fa-mobile-alt"></i> Android Studio</h4>
+            <p>Application development environment, Game Development</p>
+        </div>
+        <div class="card">
+            <h4 class="mono"><i class="fas fa-mobile-alt"></i> Capcut</h4>
+            <p>Capcut video editing software</p>
+        </div>
+        <div class="card">
+            <h4 class="mono"><i class="fas fa-mobile-alt"></i> Photoshop</h4>
+            <p>Adobe Photoshop image editing software</p>
         </div>
         <div class="card">
             <h4 class="mono"><i class="fas fa-brain"></i> AI Logic</h4>
@@ -213,7 +400,7 @@
 
 <footer id="contact">
     <div class="footer-col">
-        <h4>Social Ecosystem</h4>
+        <h4>My Social Ecosystem</h4>
         <ul>
             <li><a href="https://github.com/jhonmargarcera00-gar" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
             <li><a href="https://www.facebook.com/jmgarcera25bkm" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
@@ -225,7 +412,13 @@
     <div class="footer-col">
         <h4>Direct Contact</h4>
         <ul>
-            <li><i class="fas fa-envelope"></i> jhonmargarcera00@gmail.com</li>
+            <li>
+    <i class="fas fa-phone"></i> 
+    <a href="jhonmargarcera00@gmail.com" style="text-decoration:none; color:inherit;">Email</a>
+</li>
+    <i class="fas fa-phone"></i> 
+    <a href="tel:+639649543318" style="text-decoration:none; color:inherit;">Phone Number</a>
+</li>
                    <li onclick="openMap()" style="cursor:pointer;">
 <i class="fas fa-map-marker-alt"></i> Matnog, Sorsogon
 </li>
@@ -292,6 +485,10 @@ src="https://maps.google.com/maps?q=CCDI%20Sorsogon%20City&t=&z=15&ie=UTF8&iwloc
         </ul>
     </div>
 </footer>
+
+<div class="album-toggle" onclick="scrollToAlbum()">
+<i class="fas fa-images"></i>
+</div>
 
 <div class="ai-toggle" onclick="toggleAI()" id="botBtn"><i class="fas fa-robot"></i></div>
 <div class="ai-chat" id="aiChat">
@@ -477,6 +674,12 @@ document.getElementById("schoolMap").style.display="flex";
 
 function closeSchoolMap(){
 document.getElementById("schoolMap").style.display="none";
+}
+
+function scrollToAlbum(){
+document.getElementById("album").scrollIntoView({
+behavior:"smooth"
+});
 }
 
 
